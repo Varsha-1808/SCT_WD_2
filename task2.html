@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colorful Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      font-family: "Poppins", sans-serif;
+    }
+
+    .calculator {
+      background: #222;
+      border-radius: 20px;
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      width: 320px;
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      background: #111;
+      color: #fff;
+      text-align: right;
+      font-size: 2rem;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 20px;
+      box-shadow: inset 0px 0px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      height: 65px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      color: white;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.9);
+    }
+
+    /* Different colors for buttons */
+    .btn-num {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+    }
+
+    .btn-op {
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #222;
+    }
+
+    .btn-clear {
+      background: linear-gradient(135deg, #f00000, #dc281e);
+    }
+
+    .btn-equal {
+      background: linear-gradient(135deg, #00b09b, #96c93d);
+      grid-column: span 2;
+    }
+
+    button:hover {
+      box-shadow: 0px 5px 15px rgba(255, 255, 255, 0.4);
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="btn-clear" onclick="clearDisplay()">C</button>
+      <button class="btn-op" onclick="appendOperator('/')">÷</button>
+      <button class="btn-op" onclick="appendOperator('*')">×</button>
+      <button class="btn-op" onclick="appendOperator('-')">−</button>
+
+      <button class="btn-num" onclick="appendNumber('7')">7</button>
+      <button class="btn-num" onclick="appendNumber('8')">8</button>
+      <button class="btn-num" onclick="appendNumber('9')">9</button>
+      <button class="btn-op" onclick="appendOperator('+')">+</button>
+
+      <button class="btn-num" onclick="appendNumber('4')">4</button>
+      <button class="btn-num" onclick="appendNumber('5')">5</button>
+      <button class="btn-num" onclick="appendNumber('6')">6</button>
+      <button class="btn-op" onclick="appendOperator('%')">%</button>
+
+      <button class="btn-num" onclick="appendNumber('1')">1</button>
+      <button class="btn-num" onclick="appendNumber('2')">2</button>
+      <button class="btn-num" onclick="appendNumber('3')">3</button>
+      <button class="btn-equal" onclick="calculate()">=</button>
+
+      <button class="btn-num" onclick="appendNumber('0')">0</button>
+      <button class="btn-num" onclick="appendNumber('.')">.</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById("display");
+    let currentInput = "";
+
+    function appendNumber(num) {
+      if (currentInput === "0") currentInput = "";
+      currentInput += num;
+      display.textContent = currentInput;
+    }
+
+    function appendOperator(op) {
+      if (currentInput === "") return;
+      currentInput += " " + op + " ";
+      display.textContent = currentInput;
+    }
+
+    function clearDisplay() {
+      currentInput = "";
+      display.textContent = "0";
+    }
+
+    function calculate() {
+      try {
+        currentInput = eval(currentInput).toString();
+        display.textContent = currentInput;
+      } catch {
+        display.textContent = "Error";
+        currentInput = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
